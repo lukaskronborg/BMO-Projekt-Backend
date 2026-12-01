@@ -129,6 +129,61 @@ app.post("/nyAnbefaling/", (req, res) => {
     );
 });
 
-app.listen(3000, () => {
+//post BMO score
+ function BMOberegning(bolle, ost, smor) {
+     const vaegtet = (3 * bolle + 2 * ost + 1 * smor) / 6;
+     const max = Math.max(bolle, ost, smor);
+     const min = Math.min(bolle, ost, smor);
+     const straf = (max - min) / 12;
+
+     return Number((vaegtet - straf).toFixed(2));
+ }
+
+ app.post("/nyBMOscore", (req, res) => {
+     const bolle = Number(req.body.bolle);
+     const ost = Number(req.body.ost);
+     const smor = Number(req.body.smor);
+
+     const score = BMOberegning(bolle, ost, smor);
+
+     mysqlConnection.query(
+         "INSERT INTO BMOscore (bolle, ost, smor) VALUES (?, ?, ?)",
+         [bolle, ost, smor],
+         () => {
+             res.json({ bolle, ost, smor, bmo_score: score });
+         }
+     );
+ });
+
+
+ //post KIT score
+  function KITberegning(bolle, ost, smor, sodt, kaffe) {
+      const vaegtet = (3 * bolle + 2 * ost + 1 * smor + 2 * sodt + 1 * kaffe) / 9;
+      const max = Math.max(bolle, ost, smor, sodt, kaffe);
+      const min = Math.min(bolle, ost, smor, sodt, kaffe);
+      const straf = (max - min) / 18;
+  
+      return Number((vaegtet - straf).toFixed(2));
+  }
+  
+  app.post("/nyKITscore", (req, res) => {
+      const bolle = Number(req.body.bolle);
+      const ost = Number(req.body.ost);
+      const smor = Number(req.body.smor);
+      const sodt = Number(req.body.sodt);
+      const kaffe = Number(req.body.kaffe);
+  
+      const score = KITberegning(bolle, ost, smor, sodt, kaffe);
+  
+      mysqlConnection.query(
+          "INSERT INTO KITscore (bolle, ost, smor, sodt, kaffe) VALUES (?, ?, ?, ?, ?)",
+          [bolle, ost, smor, sodt, kaffe],
+          () => {
+              res.json({ bolle, ost, smor, sodt, kaffe, kit_score: score });
+          }
+      );
+  });
+
+    app.listen(3000, () => {
     console.log("Server is running on port 3000");
 });
