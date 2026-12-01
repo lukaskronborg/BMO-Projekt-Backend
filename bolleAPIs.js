@@ -62,50 +62,17 @@ app.get('/bmo/filters', (req, res) => {
 
 
 
+// SPIN THE WHEEL
+app.get("/spinTheWheel", (req, res) => {
 
-
-
-
-
-
-
-
-
-
-
-
-
-mysqlConnection.query("SELECT * FROM bollemedost", (error, results) => {
-    if (error) {
-        console.error("MySQL error:", error);
-        return;
-    }
-
-    console.log(results.length);
-});
-
-app.get("/", (req, res) => {
-    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? AND Navn = RAND() LIMIT 10",
+    const byNavn = req.query.by;
+    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? ORDER BY RAND() LIMIT 10",
+    [byNavn],
     (error, results) => {
+        res.json(results);
+    });
 
-    })
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -128,8 +95,6 @@ app.post("/nyAnbefaling/", (req, res) => {
         }
     );
 });
-
-
 
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
