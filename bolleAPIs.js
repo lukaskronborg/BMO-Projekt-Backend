@@ -21,17 +21,18 @@ app.get("/top5", (req, res)=>{
 
 //Filter
 app.get('/bmo/filters', (req, res) => {
-    const type = req.query.primary_type || '%'
-    const minAttack = req.query.minAttack || 0
-    const pokemonName = (req.query.name || '') + '%'
-    const minHp = req.query.hp || 0
-    const orderByAttack = req.query.sorter_attack || 'ASC'
+    const bmoPrice = req.query.bmo_pris || 0
+    const kitPrice = req.query.kit_pris || 0
+    const minBmoScore = req.query.bmo_score || 0
+    const minKitScore = req.query.kit_score || 0
+    const cafeName = (req.query.navn || '') + '%'
+    const orderByDistance = req.query.distance || 'ASC'
     let sorting = 'ASC'
     if(orderByAttack === 'DESC') {
         sorting = 'DESC'
     }
-    connection.query('SELECT * FROM bollemedost WHERE primary_type LIKE ? AND attack >= ? AND name LIKE ? AND hp >= ? ORDER BY attack ' + sorting,
-        [type, minAttack, pokemonName, minHp], (error, results) => {
+    mysqlConnection.query('SELECT * FROM bollemedost WHERE bmo_pris LIKE ? AND attack >= ? AND name LIKE ? AND hp >= ? ORDER BY attack ' + sorting,
+        [bmoPrice, kitPrice, minBmoScore, minKitScore], (error, results) => {
         res.send(results)
 
     })
