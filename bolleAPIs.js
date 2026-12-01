@@ -75,61 +75,18 @@ app.get('/bmo/filters', (req, res) => {
 
 
 
-mysqlConnection.query("SELECT * FROM bollemedost", (error, results) => {
-    if (error) {
-        console.error("MySQL error:", error);
-        return;
-    }
 
-    console.log(results.length);
-});
+// SPIN THE WHEEL
+app.get("/spinTheWheel", (req, res) => {
 
-app.get("/", (req, res) => {
-    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? AND Navn = RAND() LIMIT 10",
+    const byNavn = req.query.by;
+
+    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? ORDER BY RAND() LIMIT 10",
+    [byNavn],
     (error, results) => {
-
-    })
-})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-app.post("/nyAnbefaling/", (req, res) => {
-    console.log(req.body)
-    const navn = req.body.navn;
-    const by = req.body.by;
-    const kommentar = req.body.kommentar;
-
-    mysqlConnection.query(
-        "INSERT INTO suggestions (navn, by, kommentar) VALUES (?, ?, ?)",
-        [navn, by, kommentar],
-        (error, results) => {
-            res.send("Anbefaling indsendt");
-        }
-    );
+        res.json(results);
+    });
 });
-
-
 
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
