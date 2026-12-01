@@ -37,6 +37,58 @@ app.get('/bmo/filters', (req, res) => {
     })
 })
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+mysqlConnection.query("SELECT * FROM bollemedost", (error, results) => {
+    if (error) {
+        console.error("MySQL error:", error);
+        return;
+    }
+
+    console.log(results.length);
+});
+
+app.get("/", (req, res) => {
+    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? AND Navn = RAND() LIMIT 10",
+    (error, results) => {
+
+    })
+})
+
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
 });
