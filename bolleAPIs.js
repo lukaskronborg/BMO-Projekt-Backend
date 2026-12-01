@@ -80,7 +80,6 @@ app.get('/bmo/filters', (req, res) => {
 app.get("/spinTheWheel", (req, res) => {
 
     const byNavn = req.query.by;
-
     mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? ORDER BY RAND() LIMIT 10",
     [byNavn],
     (error, results) => {
