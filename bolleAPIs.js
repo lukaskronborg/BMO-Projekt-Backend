@@ -113,7 +113,7 @@ app.get("/", (req, res) => {
 
 
 
-
+//post anbefaling
 app.post("/nyAnbefaling/", (req, res) => {
     console.log(req.body)
     const navn = req.body.navn;
