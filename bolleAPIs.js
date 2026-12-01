@@ -80,6 +80,39 @@ app.get("/spinTheWheel", (req, res) => {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 //post anbefaling 2
 app.post("/nyAnbefaling/", (req, res) => {
     console.log(req.body)
