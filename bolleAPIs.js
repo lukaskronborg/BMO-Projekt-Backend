@@ -4,6 +4,7 @@ import mysql from "mysql2";
 import express from "express";
 
 const app = express();
+app.use(express.json());
 
 const mysqlConnection = mysql.createConnection({
     host: process.env.MYSQL_HOST,
@@ -89,6 +90,46 @@ app.get("/", (req, res) => {
 
     })
 })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+app.post("/nyAnbefaling/", (req, res) => {
+    console.log(req.body)
+    const navn = req.body.navn;
+    const by = req.body.by;
+    const kommentar = req.body.kommentar;
+
+    mysqlConnection.query(
+        "INSERT INTO suggestions (navn, by, kommentar) VALUES (?, ?, ?)",
+        [navn, by, kommentar],
+        (error, results) => {
+            res.send("Anbefaling indsendt");
+        }
+    );
+});
+
+
 
 app.listen(3000, () => {
     console.log("Server is running on port 3000");
