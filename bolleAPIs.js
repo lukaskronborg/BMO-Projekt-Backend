@@ -2,9 +2,12 @@
 // npm install mysql2 //
 import mysql from "mysql2";
 import express from "express";
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
+
+app.use(cors());
 
 const mysqlConnection = mysql.createConnection({
     host: process.env.MYSQL_HOST,
@@ -62,7 +65,7 @@ app.get('/bmo/filters', (req, res) => {
 
 
 
-// SPIN THE WHEEL
+// SPIN THE WHEEL //
 app.get("/spinTheWheel", (req, res) => {
 
     const byNavn = req.query.by;
@@ -91,7 +94,28 @@ app.get("/spinTheWheel", (req, res) => {
 
 
 
+app.get("/instagramPost", async (req, res) => {
 
+    const postUrl = req.query.url;
+
+    try {
+        const response = await fetch(
+            `https://graph.facebook.com/v27.0/instagram_oembed?url=${encodeURIComponent(postUrl)}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            return res.status(400).json(data);
+        }
+
+        res.json(data);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Something went wrong" });
+    }
+});
 
 
 
