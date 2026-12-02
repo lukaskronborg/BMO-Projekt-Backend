@@ -42,8 +42,14 @@ app.get('/bmo/filters', (req, res) => {
     })
 })
 
-
-
+// top 5 per bydel
+app.get("/top5/bydel/:by", (req, res)=>{
+    mysqlConnection.query("SELECT navn, BMO_Score FROM bollemedost WHERE `by` = ? ORDER BY BMO_Score DESC LIMIT 5",
+        [req.params.by],
+        (error, results)=> {
+        res.json(results);
+    })
+})
 
 
 
