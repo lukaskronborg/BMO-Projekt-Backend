@@ -1,0 +1,391 @@
+{
+  "Lille bakery, Reffen, Denmark": null,
+  "Kaffedepartementet, Nordvest, Denmark": null,
+  "Benji, Nørrebro, Denmark": {
+    "latitude": "55.7039098",
+    "longitude": "12.5417456"
+  },
+  "La Cabra Bakery, Aarhus, Denmark": {
+    "latitude": "56.1596301",
+    "longitude": "10.2089376"
+  },
+  "Jumbo Bakery, Aarhus, Denmark": {
+    "latitude": "56.1479928",
+    "longitude": "10.1887940"
+  },
+  "Lagkagehuset, Kastrup, Denmark": {
+    "latitude": "55.6291742",
+    "longitude": "12.6447488"
+  },
+  "Marigold, Rom, Denmark": null,
+  "Meyers, Nørrebro, Denmark": {
+    "latitude": "55.6918970",
+    "longitude": "12.5449070"
+  },
+  "Sisorarfiit, Nuuk, Denmark": null,
+  "Bagt, Østerbro, Denmark": null,
+  "Vores brød, Valby, Denmark": null,
+  "Juno, Østerbro, Denmark": {
+    "latitude": "55.7061592",
+    "longitude": "12.5817961"
+  },
+  "Galst, Østerbro, Denmark": {
+    "latitude": "55.6970577",
+    "longitude": "12.5857780"
+  },
+  "Andersen & Maillard, Nørrebro, Denmark": {
+    "latitude": "55.6903643",
+    "longitude": "12.5550855"
+  },
+  "Alice, Amager, Denmark": null,
+  "Andersen Bakery, Amager, Denmark": null,
+  "Original Coffee, Frederiksberg, Denmark": {
+    "latitude": "55.6779470",
+    "longitude": "12.5342940"
+  },
+  "Bageriet B, Nørrebro, Denmark": null,
+  "Flere Fugle, Nordvest, Denmark": null,
+  "Bageriet Brød, Vesterbro, Denmark": null,
+  "Albatross og venner, Indre by, Denmark": {
+    "latitude": "55.6836489",
+    "longitude": "12.5698991"
+  },
+  "Grums, Nørrebro, Denmark": {
+    "latitude": "55.6949180",
+    "longitude": "12.5477220"
+  },
+  "Hahnemanns Køkken, Østerbro, Denmark": null,
+  "Amar, Amager, Denmark": null,
+  "Il Buco, Amager, Denmark": null,
+  "Cafe Mikkel, Slagelse, Denmark": {
+    "latitude": "55.4039510",
+    "longitude": "11.3549100"
+  },
+  "Shabaz, Nørrebro, Denmark": {
+    "latitude": "55.6933230",
+    "longitude": "12.5644258"
+  },
+  "Apotek 57, Indre by, Denmark": {
+    "latitude": "55.6869333",
+    "longitude": "12.5859298"
+  },
+  "Basal, Nørrebro, Denmark": null,
+  "RUG, Vesterbro, Denmark": {
+    "latitude": "55.6712538",
+    "longitude": "12.5672633"
+  },
+  "Buka, Indre by, Denmark": {
+    "latitude": "55.6770080",
+    "longitude": "12.5707376"
+  },
+  "Cadence, Vesterbro, Denmark": null,
+  "Darcys kaffe, Nørrebro, Denmark": {
+    "latitude": "55.6853480",
+    "longitude": "12.5532120"
+  },
+  "Batting, Charlottenlund, Denmark": null,
+  "The Roe Bar, Indre by, Denmark": null,
+  "Ø12, Østerbro, Denmark": {
+    "latitude": "55.6901231",
+    "longitude": "12.5752304"
+  },
+  "7-eleven, Østerbro, Denmark": {
+    "latitude": "55.6965890",
+    "longitude": "12.5669530"
+  },
+  "Vesterport Bageri, Faaborg, Denmark": {
+    "latitude": "55.0964131",
+    "longitude": "10.2410319"
+  },
+  "Sct Peders, Indre by, Denmark": {
+    "latitude": "55.6791280",
+    "longitude": "12.5691420"
+  },
+  "Berta, Aarhus, Denmark": {
+    "latitude": "56.1469590",
+    "longitude": "10.1954279"
+  },
+  "Perron, Sydhavn, Denmark": null,
+  "David Bread Head, Aarhus, Denmark": null,
+  "The Artisan, Østerbro, Denmark": {
+    "latitude": "55.6920201",
+    "longitude": "12.5688694"
+  },
+  "Riccos, Nørrebro, Denmark": {
+    "latitude": "55.6958385",
+    "longitude": "12.5724364"
+  },
+  "Skipper Bageri, Østerbro, Denmark": {
+    "latitude": "55.7096644",
+    "longitude": "12.5772087"
+  },
+  "H.U.G, Østerbro, Denmark": {
+    "latitude": "55.6909008",
+    "longitude": "12.5759104"
+  },
+  "McDonalds, Dunkerque, Denmark": null,
+  "Depanneur, Nørrebro, Denmark": null,
+  "Fovl, Nordvest, Denmark": null,
+  "Grannys house, Frederiksberg, Denmark": {
+    "latitude": "55.6786204",
+    "longitude": "12.5471712"
+  },
+  "Skruens, Nordvest, Denmark": null,
+  "Ipsen & Co., Frederiksberg, Denmark": {
+    "latitude": "55.6760239",
+    "longitude": "12.5438236"
+  },
+  "Dallas Coffee, Østerbro, Denmark": {
+    "latitude": "55.6981334",
+    "longitude": "12.5792287"
+  },
+  "Delambo, Indre by, Denmark": null,
+  "Café claire, Østerbro, Denmark": null,
+  "Ard, Frederiksberg, Denmark": {
+    "latitude": "55.6784518",
+    "longitude": "12.5017105"
+  },
+  "Daniali & Schiøtz, Frederiksberg, Denmark": {
+    "latitude": "55.6819840",
+    "longitude": "12.5351246"
+  },
+  "Samvær, Valby, Denmark": {
+    "latitude": "55.6550440",
+    "longitude": "12.5068307"
+  },
+  "SOFI the bakery, Berlin, Denmark": null,
+  "Prolog, Østerbro, Denmark": {
+    "latitude": "55.7051662",
+    "longitude": "12.5806754"
+  },
+  "Wild horses, Sydhavn, Denmark": {
+    "latitude": "55.6524628",
+    "longitude": "12.5387560"
+  },
+  "Andra, Nørrebro, Denmark": null,
+  "Petrol, Vesterbro, Denmark": null,
+  "Atelier September, Indre by, Denmark": {
+    "latitude": "55.6874119",
+    "longitude": "12.5849837"
+  },
+  "Københavns Bageri, Vesterbro, Denmark": null,
+  "Hiphop café, Vesterbro, Denmark": null,
+  "Kala, Nørrebro, Denmark": {
+    "latitude": "55.6920774",
+    "longitude": "12.5667828"
+  },
+  "Parterre, Christianshavn, Denmark": {
+    "latitude": "55.6753303",
+    "longitude": "12.5961531"
+  },
+  "Sneezing Fruits, Amager, Denmark": null,
+  "Bread Station, Charlottenlund, Denmark": {
+    "latitude": "55.7514686",
+    "longitude": "12.5716736"
+  },
+  "Petit Café, Østerbro, Denmark": {
+    "latitude": "55.7021790",
+    "longitude": "12.5822528"
+  },
+  "Orsa Coffee, Vesterbro, Denmark": {
+    "latitude": "55.6724726",
+    "longitude": "12.5552798"
+  },
+  "Fru Lund Bageri, Odense, Denmark": {
+    "latitude": "55.4065993",
+    "longitude": "10.3844298"
+  },
+  "Les Jeunes, Viborg, Denmark": {
+    "latitude": "56.4480210",
+    "longitude": "9.3998900"
+  },
+  "Sinne Gas, Østerbro, Denmark": {
+    "latitude": "55.6945457",
+    "longitude": "12.5705546"
+  },
+  "Tir, Sjællands Odde, Denmark": null,
+  "Enlil Bageri, Lyngby, Denmark": {
+    "latitude": "55.7676362",
+    "longitude": "12.5014560"
+  },
+  "Sonny, Indre by, Denmark": {
+    "latitude": "55.6809801",
+    "longitude": "12.5821103"
+  },
+  "Et Cetera, Nørrebro, Denmark": {
+    "latitude": "55.7034942",
+    "longitude": "12.5484181"
+  },
+  "HANS Coffee, Indre by, Denmark": {
+    "latitude": "55.6905211",
+    "longitude": "12.5602324"
+  },
+  "Rondo, Nørrebro, Denmark": {
+    "latitude": "55.6932087",
+    "longitude": "12.5522896"
+  },
+  "Lille Petra, Indre by, Denmark": null,
+  "Yellow Bird Coffee, Amager, Denmark": {
+    "latitude": "55.6612344",
+    "longitude": "12.6319102"
+  },
+  "Fatter og Havmanden, Nørrebro, Denmark": null,
+  "Bodæga, Oaxaca, Denmark": null,
+  "Petite Île Boulangerie, Paris, Denmark": null,
+  "Aurora, Nørrebro, Denmark": null,
+  "MIB, Aarhus, Denmark": {
+    "latitude": "56.1537112",
+    "longitude": "10.1957193"
+  },
+  "Kasada, Amager, Denmark": null,
+  "Planet Nusa, Indre by, Denmark": {
+    "latitude": "55.6788741",
+    "longitude": "12.5675099"
+  },
+  "The Sixteen Twelve, Nørrebro, Denmark": {
+    "latitude": "55.6920064",
+    "longitude": "12.5451068"
+  },
+  "Café Kaf, Nørrebro, Denmark": {
+    "latitude": "55.6907968",
+    "longitude": "12.5579427"
+  },
+  "Copenhagen Bakery, Bali, Denmark": null,
+  "Brandt Brød, Silkeborg, Denmark": {
+    "latitude": "56.1712329",
+    "longitude": "9.5538589"
+  },
+  "Café Sandø, Christianshavn, Denmark": {
+    "latitude": "55.6758166",
+    "longitude": "12.5929773"
+  },
+  "Simpel Surdej, Viborg, Denmark": {
+    "latitude": "56.4484020",
+    "longitude": "9.4074870"
+  },
+  "Arket, Kastrup Lufthavn, Denmark": null,
+  "Bean Machine, Esbjerg, Denmark": {
+    "latitude": "55.4737950",
+    "longitude": "8.4478093"
+  },
+  "Brokmans, Lemvig, Denmark": {
+    "latitude": "56.5509233",
+    "longitude": "8.3061583"
+  },
+  "Cafeteria 37, Aarhus, Denmark": null,
+  "Den Bette, Amager, Denmark": null,
+  "Riviera, Indre by, Denmark": {
+    "latitude": "55.6835950",
+    "longitude": "12.5654234"
+  },
+  "Atelier Skoven, Sorø, Denmark": {
+    "latitude": "55.4189773",
+    "longitude": "11.5864185"
+  },
+  "Norange, Nørrebro, Denmark": {
+    "latitude": "55.6909302",
+    "longitude": "12.5616850"
+  },
+  "Nabo Kiosk, Aarhus, Denmark": {
+    "latitude": "56.1449740",
+    "longitude": "10.1999210"
+  },
+  "Kismet, Indre by, Denmark": {
+    "latitude": "55.6836702",
+    "longitude": "12.5836270"
+  },
+  "Max Von Haps, Hørsholm, Denmark": null,
+  "Lele, Østerbro, Denmark": {
+    "latitude": "55.7038216",
+    "longitude": "12.5908025"
+  },
+  "Høst Bageri, Ringsted, Denmark": {
+    "latitude": "55.4448832",
+    "longitude": "11.7884670"
+  },
+  "Lipa, Frederiksberg, Denmark": {
+    "latitude": "55.6909026",
+    "longitude": "12.5356333"
+  },
+  "BAFI, Nørrebro, Denmark": {
+    "latitude": "55.6871328",
+    "longitude": "12.5482879"
+  },
+  "Goose Deli, Nordvest, Denmark": null,
+  "CPH Coffee Lab, Østerbro, Denmark": null,
+  "Kani, Frederiksberg, Denmark": {
+    "latitude": "55.6707513",
+    "longitude": "12.5334974"
+  },
+  "Kong Hans Bageri, Østerbro, Denmark": {
+    "latitude": "55.6907151",
+    "longitude": "12.5757401"
+  },
+  "Kommuna Coffee x Arturel, Indre by, Denmark": null,
+  "Lille bakery, Refshaleøen, København, Denmark": {
+    "latitude": "55.6900933",
+    "longitude": "12.6130934"
+  },
+  "Kaffedepartementet, København NV, Denmark": null,
+  "Marigold, Rome, Italy": null,
+  "Sisorarfiit, Nuuk, Greenland": {
+    "latitude": "64.1898964",
+    "longitude": "-51.6558948"
+  },
+  "Bagt, Østerbro, København, Denmark": null,
+  "Vores brød, Valby, København, Denmark": null,
+  "Alice, København, Denmark": {
+    "latitude": "55.6684182",
+    "longitude": "12.5970178"
+  },
+  "Andersen Bakery, København, Denmark": {
+    "latitude": "55.6672313",
+    "longitude": "12.5784845"
+  },
+  "Bageriet B, Nørrebro, København, Denmark": null,
+  "Flere Fugle, København NV, Denmark": null,
+  "Bageriet Brød, Vesterbro, København, Denmark": null,
+  "Hahnemanns Køkken, Østerbro, København, Denmark": null,
+  "Amar, København, Denmark": null,
+  "Il Buco, København, Denmark": null,
+  "Basal, Nørrebro, København, Denmark": null,
+  "Cadence, Vesterbro, København, Denmark": null,
+  "The Roe Bar, København, Denmark": null,
+  "Perron, Sydhavn, København, Denmark": null,
+  "McDonalds, Dunkerque, France": null,
+  "Depanneur, Nørrebro, København, Denmark": null,
+  "Fovl, København NV, Denmark": null,
+  "Skruens, København NV, Denmark": null,
+  "Delambo, København, Denmark": null,
+  "Café claire, Østerbro, København, Denmark": null,
+  "SOFI the bakery, Berlin, Germany": null,
+  "Andra, Nørrebro, København, Denmark": null,
+  "Petrol, Vesterbro, København, Denmark": null,
+  "Københavns Bageri, Vesterbro, København, Denmark": null,
+  "Hiphop café, Vesterbro, København, Denmark": null,
+  "Sneezing Fruits, København, Denmark": {
+    "latitude": "55.6627195",
+    "longitude": "12.5758015"
+  },
+  "Lille Petra, København, Denmark": null,
+  "Fatter og Havmanden, Nørrebro, København, Denmark": null,
+  "Bodæga, Oaxaca, Mexico": null,
+  "Petite Île Boulangerie, Paris, France": {
+    "latitude": "48.8623521",
+    "longitude": "2.3655099"
+  },
+  "Aurora, Nørrebro, København, Denmark": null,
+  "Kasada, København, Denmark": {
+    "latitude": "55.6659667",
+    "longitude": "12.6213794"
+  },
+  "Copenhagen Bakery, Bali, Indonesia": null,
+  "Arket, Copenhagen Airport, Denmark": null,
+  "Den Bette, København, Denmark": {
+    "latitude": "55.6575857",
+    "longitude": "12.6122360"
+  },
+  "Goose Deli, København NV, Denmark": null,
+  "CPH Coffee Lab, Østerbro, København, Denmark": null,
+  "Kommuna Coffee x Arturel, København, Denmark": null
+}
