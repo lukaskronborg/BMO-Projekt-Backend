@@ -111,6 +111,13 @@ app.get("/spinTheWheel", (req, res) => {
 
 
 
+// API til insta værdierne //
+app.get("/instaPosts", (req, res) => {
+    mysqlConnection.query("SELECT Navn, InstagramCaption, InstagramImageURL, BMO_Score, KIT_Score, Link, `Besøgt den` FROM bollemedost ORDER BY `Besøgt den` DESC",
+        (error, results) => {
+        res.json(results)
+        })
+})
 
 
 
@@ -125,29 +132,6 @@ app.get("/spinTheWheel", (req, res) => {
 
 
 
-
-app.get("/instagramPost", async (req, res) => {
-
-    const postUrl = req.query.url;
-
-    try {
-        const response = await fetch(
-            `https://graph.facebook.com/v27.0/instagram_oembed?url=${encodeURIComponent(postUrl)}`
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            return res.status(400).json(data);
-        }
-
-        res.json(data);
-
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Something went wrong" });
-    }
-});
 
 
 
