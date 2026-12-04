@@ -1,4 +1,4 @@
-// Lav enviromental variables //
+// Lav enviromental variabless //
 // npm install mysql2 //
 import mysql from "mysql2";
 import express from "express";
@@ -154,16 +154,16 @@ app.get("/instaPosts", (req, res) => {
 
 
 //post anbefaling 2
-app.post("/nyAnbefaling/", (req, res) => {
-    console.log(req.body)
+app.post("/nyAnbefaling/", function(req, res) {
+    console.log(req.body);
     const navn = req.body.navn;
     const by = req.body.by;
     const kommentar = req.body.kommentar;
 
     mysqlConnection.query(
-        "INSERT INTO suggestions (navn, by, kommentar) VALUES (?, ?, ?)",
+        "INSERT INTO anbefalinger (navn, by_navn, kommentar) VALUES (?, ?, ?)",
         [navn, by, kommentar],
-        (error, results) => {
+        function(error, results) {
             res.send("Anbefaling indsendt");
         }
     );
@@ -180,6 +180,7 @@ app.post("/nyAnbefaling/", (req, res) => {
  }
 
  app.post("/nyBMOscore", (req, res) => {
+     const sted_navn = req.body.sted_navn || "";
      const bolle = Number(req.body.bolle);
      const ost = Number(req.body.ost);
      const smor = Number(req.body.smor);
@@ -187,10 +188,10 @@ app.post("/nyAnbefaling/", (req, res) => {
      const score = BMOberegning(bolle, ost, smor);
 
      mysqlConnection.query(
-         "INSERT INTO BMOscore (bolle, ost, smor) VALUES (?, ?, ?)",
-         [bolle, ost, smor],
+         "INSERT INTO BMOscore (sted_navn, bolle, ost, smor) VALUES (?, ?, ?, ?)",
+         [sted_navn, bolle, ost, smor],
          () => {
-             res.json({ bolle, ost, smor, bmo_score: score });
+             res.json({ sted_navn, bolle, ost, smor, bmo_score: score });
          }
      );
  });
@@ -207,6 +208,7 @@ app.post("/nyAnbefaling/", (req, res) => {
   }
   
   app.post("/nyKITscore", (req, res) => {
+      const sted_navn = req.body.sted_navn || "";
       const bolle = Number(req.body.bolle);
       const ost = Number(req.body.ost);
       const smor = Number(req.body.smor);
@@ -216,13 +218,62 @@ app.post("/nyAnbefaling/", (req, res) => {
       const score = KITberegning(bolle, ost, smor, sodt, kaffe);
   
       mysqlConnection.query(
-          "INSERT INTO KITscore (bolle, ost, smor, sodt, kaffe) VALUES (?, ?, ?, ?, ?)",
-          [bolle, ost, smor, sodt, kaffe],
+          "INSERT INTO KITscore (sted_navn, bolle, ost, smor, sodt, kaffe) VALUES (?, ?, ?, ?, ?, ?)",
+          [sted_navn, bolle, ost, smor, sodt, kaffe],
           () => {
-              res.json({ bolle, ost, smor, sodt, kaffe, kit_score: score });
+              res.json({ sted_navn, bolle, ost, smor, sodt, kaffe, kit_score: score });
           }
       );
   });
+
+
+app.get("/bmoScores", (req, res) => {
+    mysqlConnection.query(
+        "SELECT sted_navn, bolle, ost, smor FROM BMOscore",
+        (error, results) => {
+            if (error || !results) {
+                return res.json([]);
+            }
+
+            const scoresMedBeregning = results.reverse().map(({ sted_navn, bolle, ost, smor }) => ({
+                sted_navn,
+                bolle,
+                ost,
+                smor,
+                bmo_score: BMOberegning(Number(bolle), Number(ost), Number(smor))
+            }));
+
+            res.json(scoresMedBeregning);
+        }
+    );
+});
+
+app.get("/KITScores", (req, res) => {
+    mysqlConnection.query(
+        "SELECT sted_navn, bolle, ost, smor, sodt, kaffe FROM KITscore",
+        (error, results) => {
+            if (error || !results) {
+                return res.json([]);
+            }
+
+            const scoresMedBeregning = results.reverse().map(({ sted_navn, bolle, ost, smor, sodt, kaffe }) => ({
+                sted_navn,
+                bolle,
+                ost,
+                smor,
+                sodt,
+                kaffe,
+                KIT_score: KITberegning(Number(bolle), Number(ost), Number(smor), Number(sodt), Number(kaffe))
+            }));
+
+            res.json(scoresMedBeregning);
+        }
+    );
+});
+
+
+
+
 
     app.listen(3000, () => {
     console.log("Server is running on port 3000");
