@@ -1,4 +1,4 @@
-// Lav enviromental variables //
+// Lav enviromental variabless //
 // npm install mysql2 //
 import mysql from "mysql2";
 import express from "express";
