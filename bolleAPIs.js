@@ -15,33 +15,59 @@ const mysqlConnection = mysql.createConnection({
     password: process.env.MYSQL_PASSWORD,
     database: process.env.MYSQL_DATABASE
 });
-// top 5 places
+
+// Alle anmeldelser
+app.get("/bmo/alle-anmeldelser", (req, res)=>{
+    mysqlConnection.query("SELECT * FROM bollemedost", (error, results)=> {
+        console.log(results)
+        res.json(results);
+    })
+})
+// top 3 til medaljer på kortet
+app.get("/bmo/top3", (req, res)=>{
+    mysqlConnection.query("SELECT bageri_id, navn, BMO_Score, RANK () OVER(ORDER BY BMO_Score DESC) AS placering FROM bollemedost WHERE kategori != 'Lukket' ORDER BY BMO_Score DESC LIMIT 5", (error, results)=> {
+        res.json(results);
+    })
+})
+
+// top 5 steder
 app.get("/top5", (req, res)=>{
-    mysqlConnection.query("SELECT navn FROM bollemedost ORDER BY BMO_Score DESC LIMIT 5", (error, results)=> {
+    mysqlConnection.query("SELECT navn, BMO_Score FROM bollemedost ORDER BY BMO_Score DESC LIMIT 5", (error, results)=> {
         console.log(results)
         res.json(results);
     })
 })
 
 //Filter
+// Den del hvor jeg filtrerer med brugerens afstand er brugt med hjælp fra ChatGPT, men resten er lavet selvstændigt
 app.get('/bmo/filters', (req, res) => {
-    const bmoPrice = req.query.bmo_pris || 0
-    const kitPrice = req.query.kit_pris || 0
+    const bmoPrice = req.query.bmo_pris || 999
+    const kitPrice = req.query.kit_pris || 999
     const minBmoScore = req.query.bmo_score || 0
     const minKitScore = req.query.kit_score || 0
     const cafeName = (req.query.navn || '') + '%'
-    const orderByDistance = req.query.distance || 'ASC'
-    let sorting = 'ASC'
-    if(orderByAttack === 'DESC') {
-        sorting = 'DESC'
+    const latitude = req.query.latitude
+    const longitude = req.query.longitude
+    const distance = req.query.distance
+
+    let sql = "SELECT * FROM bollemedost WHERE navn LIKE ? AND (Pris_kit <= ? OR Pris_kit IS NULL) AND (Pris_BMO <= ? OR Pris_BMO IS NULL) AND KIT_Score >= ? AND BMO_Score >= ?"
+    const params = [
+        cafeName,
+        kitPrice,
+        bmoPrice,
+        minKitScore,
+        minBmoScore
+    ]
+    if (latitude && longitude && distance) {
+        sql += " AND ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) <= ?"
+
+        params.push(longitude, latitude, distance * 1000)
     }
-    mysqlConnection.query('SELECT * FROM bollemedost WHERE bmo_pris LIKE ? AND attack >= ? AND name LIKE ? AND hp >= ? ORDER BY attack ' + sorting,
-        [bmoPrice, kitPrice, minBmoScore, minKitScore], (error, results) => {
+    mysqlConnection.query(sql, params, (error, results) => {
         res.send(results)
 
     })
 })
-
 // top 5 per bydel
 app.get("/top5/bydel/:by", (req, res)=>{
     mysqlConnection.query("SELECT navn, BMO_Score FROM bollemedost WHERE `by` = ? ORDER BY BMO_Score DESC LIMIT 5",
