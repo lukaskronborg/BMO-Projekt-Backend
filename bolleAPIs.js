@@ -101,13 +101,34 @@ app.get("/top5/bydel/:by", (req, res)=>{
 app.get("/spinTheWheel", (req, res) => {
 
     const byNavn = req.query.by;
-    mysqlConnection.query("SELECT Navn FROM bollemedost WHERE `By` = ? ORDER BY RAND() LIMIT 10",
+    mysqlConnection.query("SELECT bageri_id, Navn FROM bollemedost WHERE `By` = ? ORDER BY RAND() LIMIT 10",
     [byNavn],
     (error, results) => {
+        if (error) {
+            console.log(error);
+        }
         res.json(results);
     });
 
 })
+
+app.get("/morgenRutine", (req, res) => {
+
+    const bageriId = req.query.bageri_id;
+
+    mysqlConnection.query(
+        "SELECT b.Navn, m.sang, m.drik, m.gåtur FROM bollemedost AS b JOIN morgen_rutine AS m ON b.bageri_id = m.bageri_id WHERE b.bageri_id = ?",
+        [bageriId],
+        (error, results) => {
+
+            if (error) {
+                console.log(error);
+            }
+
+            res.json(results);
+        }
+    );
+});
 
 
 
@@ -115,6 +136,9 @@ app.get("/spinTheWheel", (req, res) => {
 app.get("/instaPosts", (req, res) => {
     mysqlConnection.query("SELECT Navn, InstagramCaption, InstagramImageURL, BMO_Score, KIT_Score, Link, `Besøgt den` FROM bollemedost ORDER BY `Besøgt den` DESC",
         (error, results) => {
+            if (error) {
+                console.log(error)
+            }
         res.json(results)
         })
 })
