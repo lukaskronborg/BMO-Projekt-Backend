@@ -299,6 +299,28 @@ app.get("/KITScores", (req, res) => {
 
 
 
+app.get("/top3/kitscore", (req, res)=>{
+    const kitScore = req.params.kit_score
+    mysqlConnection.query("SELECT navn, kit_score FROM bollemedost ORDER BY KIT_Score DESC LIMIT 3",
+        [kitScore],
+        (error, results)=>{
+            res.json(results)
+        });
+});
+
+
+app.get("/ostetype", (req, res)=>{
+    const osteType = req.params.oste_type
+    mysqlConnection.query("SELECT oste_type, COUNT(*) AS antal FROM bollemedost WHERE oste_type != 'Ukendt' GROUP BY oste_type ORDER BY antal DESC LIMIT 5",
+        [osteType],
+        (error, results)=>{
+            res.json(results)
+        });
+});
+
+
+
+
     app.listen(3000, () => {
     console.log("Server is running on port 3000");
 });
