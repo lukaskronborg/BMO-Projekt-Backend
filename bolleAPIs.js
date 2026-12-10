@@ -134,7 +134,7 @@ app.get("/morgenRutine", (req, res) => {
 
 // API til insta værdierne //
 app.get("/instaPosts", (req, res) => {
-    mysqlConnection.query("SELECT Navn, InstagramCaption, InstagramImageURL, BMO_Score, KIT_Score, Link, `Besøgt den` FROM bollemedost ORDER BY `Besøgt den` DESC",
+    mysqlConnection.query("SELECT Navn, InstagramCaption, InstagramImageURL, BMO_Score, KIT_Score, Link, `Besøgt den` FROM bollemedost ORDER BY `Navn` ASC",
         (error, results) => {
             if (error) {
                 console.log(error)
@@ -318,8 +318,41 @@ app.get("/ostetype", (req, res)=>{
         });
 });
 
+//Stemme funktionen til poll af fremtidige besøg
+app.get("/kommende-besoeg", (req, res)=>{
+    mysqlConnection.query("SELECT * FROM kommende_besoeg ORDER BY navn ASC",
+        (error, results)=>{
+            if (error) {
+                return res.send("fejl")
+            }
+            res.json(results)
+        });
+});
 
+app.post("/stem/:id", (req, res) => {
+    const id = req.params.id
+    mysqlConnection.query("UPDATE kommende_besoeg SET stemmer = stemmer + 1 WHERE id = ?",
+    [id],
+        (error, results) => {
+            if (error) {
+                return res.send("fejl")
+            }
+        res.json(results)
+        })
 
+})
+
+app.delete("/stem/:id", (req, res) => {
+    const id = req.params.id
+    mysqlConnection.query("UPDATE kommende_besoeg SET stemmer = stemmer - 1 WHERE id = ? AND stemmer > 0",
+        [id],
+        (error, results) => {
+            if (error) {
+                return res.send("fejl")
+            }
+            res.json(results)
+        })
+})
 
     app.listen(3000, () => {
     console.log("Server is running on port 3000");

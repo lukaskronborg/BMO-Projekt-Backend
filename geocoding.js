@@ -5,7 +5,6 @@ import fs from "node:fs";
 const cache = fs.existsSync("geocoding-cache.json")
     ? JSON.parse(fs.readFileSync("geocoding-cache.json", "utf8"))
     : {}
-
 // Opret forbindelse til MySQL-databasen
 const mysqlConnection = mysql.createConnection({
     host: process.env.MYSQL_HOST,
@@ -34,18 +33,14 @@ const locations = {
     "Paris": "Paris, France",
     "Bali": "Bali, Indonesia"
 }
-
 // Hent koordinater fra Nominatim (OpenStreetMap)
 const getCoordinates = async (name, city) => {
-
     const location = locations[city] || city + ", Denmark"
     const search = name + ", " + location
-
     // Undersøg, om søgningen allerede findes i cachen
     if (Object.hasOwn(cache, search)) {
         return cache[search]
     }
-
     // Send en forespørgsel til API'et
     const response = await fetch(
         "https://nominatim.openstreetmap.org/search?format=json&q="
@@ -56,30 +51,24 @@ const getCoordinates = async (name, city) => {
             }
         }
     )
-
     // Kontrollér, om API-kaldet lykkedes
     if (!response.ok) {
         throw new Error("API-fejl: " + response.status)
     }
-
     const data = await response.json()
-
     // Gem koordinater, hvis API'et finder bageriet
     if (data.length === 0) {
         cache[search] = null
     } else {
         const latitude = data[0].lat
         const longitude = data[0].lon
-
         cache[search] = { latitude, longitude }
     }
-
     // Gem søgeresultatet i en lokal JSON-fil
     fs.writeFileSync(
         "geocoding-cache.json",
         JSON.stringify(cache, null, 2)
     )
-
     return cache[search]
 }
 
@@ -96,18 +85,14 @@ const getAllCafes = () => {
                 mysqlConnection.end()
                 return
             }
-
             try {
                 // Gennemgå bagerierne ét ad gangen
                 for (const cafe of results) {
-
                     const coordinates = await getCoordinates(
                         cafe.Navn,
                         cafe.By
                     )
-
                     console.log(cafe.Navn, coordinates)
-
                     // Opdater databasen, hvis koordinaterne er fundet
                     if (coordinates !== null) {
                         await mysqlConnection.promise().query(
@@ -121,16 +106,13 @@ const getAllCafes = () => {
                             ]
                         )
                     }
-
                     // Pause mellem API-kald for at overholde
                     // Nominatims begrænsning på ét kald pr. sekund
                     await new Promise(
                         resolve => setTimeout(resolve, 1100)
                     )
                 }
-
                 console.log("Alle caféer er gennemgået!")
-
             } catch (error) {
                 console.log(error)
             } finally {
@@ -141,8 +123,6 @@ const getAllCafes = () => {
     )
 }
 
-// Funktionen blev anvendt til at indsamle koordinater.
-// Funktionskaldet er nu kommenteret ud,
-// da alle koordinater er registreret i databasen.
-
+// Scriptet bruges til at tilføje manglende koordinater.
+// Eksisterende koordinater overskrives ikke, hvis begge er udfyldt.
 getAllCafes()
