@@ -77,26 +77,6 @@ app.get("/top5/bydel/:by", (req, res)=>{
     })
 })
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // SPIN THE WHEEL //
 app.get("/spinTheWheel", (req, res) => {
 
@@ -142,40 +122,6 @@ app.get("/instaPosts", (req, res) => {
         res.json(results)
         })
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 //post anbefaling 2
 app.post("/nyAnbefaling/", function(req, res) {
@@ -296,9 +242,6 @@ app.get("/KITScores", (req, res) => {
 });
 
 
-
-
-
 app.get("/top3/kitscore", (req, res)=>{
     const kitScore = req.params.kit_score
     mysqlConnection.query("SELECT navn, kit_score FROM bollemedost ORDER BY KIT_Score DESC LIMIT 3",
@@ -307,7 +250,6 @@ app.get("/top3/kitscore", (req, res)=>{
             res.json(results)
         });
 });
-
 
 app.get("/ostetype", (req, res)=>{
     const osteType = req.params.oste_type
